@@ -1,0 +1,67 @@
+name: LAST ORBIT foundation
+on:
+  push:
+    paths: ['game/**', '.github/workflows/p02-foundation.yml']
+  pull_request:
+    paths: ['game/**', '.github/workflows/p02-foundation.yml']
+  workflow_dispatch:
+    inputs:
+      upload_artifact:
+        description: Upload private test artifact (requires available storage quota)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned official Godot
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip' -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.8-stable_linux.x86_64
+          echo /tmp/godot >> "$GITHUB_PATH"
+          /tmp/godot/Godot_v4.8-stable_linux.x86_64 --version | grep -F '4.8.stable.official.6b1d9928d'
+      - name: Import, smoke, startup and PCK build
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=Godot_v4.8-stable_linux.x86_64
+          python3 game/tools/build_info.py --commit "$GITHUB_SHA"
+          "$GODOT" --headless --path game --editor --import --quit 2>&1 | tee import.log
+          ! grep -E '(^ERROR:|^SCRIPT ERROR:)' import.log
+          "$GODOT" --headless --path game --script res://tests/smoke.gd 2>&1 | tee smoke.log
+          grep -F 'LAST_ORBIT_SMOKE failures=0' smoke.log
+          ! grep -E '(^ERROR:|^SCRIPT ERROR:)' smoke.log
+          "$GODOT" --headless --path game --quit-after 5 2>&1 | tee boot.log
+          grep -F "sha=$GITHUB_SHA" boot.log
+          ! grep -E '(^ERROR:|^SCRIPT ERROR:)' boot.log
+          mkdir -p game/build
+          "$GODOT" --headless --path game --export-pack Linux "$PWD/game/build/LastOrbit-P02.pck" 2>&1 | tee pack.log
+          test -s game/build/LastOrbit-P02.pck
+          ! grep -E '(^ERROR:|^SCRIPT ERROR:)' pack.log
+      - name: Verify generated PCK startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          Godot_v4.8-stable_linux.x86_64 --headless --main-pack game/build/LastOrbit-P02.pck --quit-after 5 2>&1 | tee packed-boot.log
+          grep -F "sha=$GITHUB_SHA" packed-boot.log
+          ! grep -E '(^ERROR:|^SCRIPT ERROR:)' packed-boot.log
+          sha256sum game/build/LastOrbit-P02.pck
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.upload_artifact
+        with:
+          name: last-orbit-foundation-${{ github.sha }}
+          path: |
+            game/build/LastOrbit-P02.pck
+            game/build.json
+            import.log
+            smoke.log
+            boot.log
+            pack.log
+            packed-boot.log

@@ -1,0 +1,6 @@
+.godot/
+build.json
+*.log
+build/
+
+P02-RESULTS/
