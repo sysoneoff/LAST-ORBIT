@@ -1,0 +1,92 @@
+[
+  {
+    "role": "commander",
+    "kind": "player",
+    "mesh_objects": 1,
+    "tris": 10444,
+    "rig_bones": 17,
+    "height_scale": 1.0,
+    "material_slots": 6,
+    "glb": "commander.glb"
+  },
+  {
+    "role": "guardian",
+    "kind": "player",
+    "mesh_objects": 1,
+    "tris": 11432,
+    "rig_bones": 17,
+    "height_scale": 1.08,
+    "material_slots": 6,
+    "glb": "guardian.glb"
+  },
+  {
+    "role": "engineer",
+    "kind": "player",
+    "mesh_objects": 1,
+    "tris": 10552,
+    "rig_bones": 17,
+    "height_scale": 0.97,
+    "material_slots": 6,
+    "glb": "engineer.glb"
+  },
+  {
+    "role": "explorer",
+    "kind": "player",
+    "mesh_objects": 1,
+    "tris": 10444,
+    "rig_bones": 17,
+    "height_scale": 1.02,
+    "material_slots": 6,
+    "glb": "explorer.glb"
+  },
+  {
+    "role": "vanguard",
+    "kind": "player",
+    "mesh_objects": 1,
+    "tris": 10444,
+    "rig_bones": 17,
+    "height_scale": 1.01,
+    "material_slots": 6,
+    "glb": "vanguard.glb"
+  },
+  {
+    "role": "planet_sentinel",
+    "kind": "bot",
+    "mesh_objects": 1,
+    "tris": 10176,
+    "rig_bones": 17,
+    "height_scale": 0.97,
+    "material_slots": 6,
+    "glb": "planet_sentinel.glb"
+  },
+  {
+    "role": "planet_support",
+    "kind": "bot",
+    "mesh_objects": 1,
+    "tris": 10392,
+    "rig_bones": 17,
+    "height_scale": 0.95,
+    "material_slots": 6,
+    "glb": "planet_support.glb"
+  },
+  {
+    "role": "tower_warden",
+    "kind": "tower",
+    "mesh_objects": 1,
+    "tris": 11380,
+    "rig_bones": 17,
+    "height_scale": 1.13,
+    "material_slots": 6,
+    "glb": "tower_warden.glb"
+  },
+  {
+    "role": "tower_scout",
+    "kind": "tower",
+    "mesh_objects": 1,
+    "tris": 10392,
+    "rig_bones": 17,
+    "height_scale": 0.9,
+    "material_slots": 6,
+    "glb": "tower_scout.glb"
+  }
+]
