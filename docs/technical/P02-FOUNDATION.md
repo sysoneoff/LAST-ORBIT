@@ -23,4 +23,4 @@ Godot dedicated headless server with authority for match state; separate authent
 See https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_dedicated_servers.html
 
 ## Diagnostics / build
-Build manifest records version, commit SHA, engine and stage. CI assembles manifest, smoke tests, package; artifacts private. Runtime prints version and SHA. Rollback: keep prior tested commit/artifact; don't overwrite or delete old release. Physical Windows/Linux test and rollback exercise still required. No public release.
+Build manifest records version, commit SHA, engine and stage. CI assembles manifest, smoke tests, PCK package and packed startup. Private artifact upload is opt-in because account storage quota was reached; upload is not treated as automatic test success or a release. Runtime prints version and SHA. Rollback: keep prior tested commit/artifact; don't overwrite or delete old release. Physical Windows/Linux test and rollback exercise still required. No public release.

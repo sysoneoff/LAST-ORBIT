@@ -5,6 +5,11 @@ on:
   pull_request:
     paths: ['game/**', '.github/workflows/p02-foundation.yml']
   workflow_dispatch:
+    inputs:
+      upload_artifact:
+        description: Upload private test artifact (requires available storage quota)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -40,7 +45,16 @@ jobs:
           "$GODOT" --headless --path game --export-pack Linux "$PWD/game/build/LastOrbit-P02.pck" 2>&1 | tee pack.log
           test -s game/build/LastOrbit-P02.pck
           ! grep -E '(^ERROR:|^SCRIPT ERROR:)' pack.log
+      - name: Verify generated PCK startup
+        shell: bash
+        run: |
+          set -euo pipefail
+          Godot_v4.8-stable_linux.x86_64 --headless --main-pack game/build/LastOrbit-P02.pck --quit-after 5 2>&1 | tee packed-boot.log
+          grep -F "sha=$GITHUB_SHA" packed-boot.log
+          ! grep -E '(^ERROR:|^SCRIPT ERROR:)' packed-boot.log
+          sha256sum game/build/LastOrbit-P02.pck
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.upload_artifact
         with:
           name: last-orbit-foundation-${{ github.sha }}
           path: |
@@ -50,3 +64,4 @@ jobs:
             smoke.log
             boot.log
             pack.log
+            packed-boot.log
