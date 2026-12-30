@@ -24,3 +24,6 @@ See https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_dedica
 
 ## Diagnostics / build
 Build manifest records version, commit SHA, engine and stage. CI assembles manifest, smoke tests, PCK package and packed startup. Private artifact upload is opt-in because account storage quota was reached; upload is not treated as automatic test success or a release. Runtime prints version and SHA. Rollback: keep prior tested commit/artifact; don't overwrite or delete old release. Physical Windows/Linux test and rollback exercise still required. No public release.
+
+## Physical test procedure
+Windows: launch game/tools/run-p02-windows.cmd from the extracted source folder with official Godot 4.8 installed; run startup, 35-second FPS test and input probe. Keyboard W/A/S/D/Space/E/Esc; optionally controller left stick/A/X/Start. Save the two JSON reports. If no controller, report not tested rather than PASS. Linux: run the corresponding scenes directly with Godot 4.8. Acceptance is based on actual device evidence.
