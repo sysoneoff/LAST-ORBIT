@@ -1,5 +1,2 @@
-# LAST ORBIT game project
-
-Reserved for the game source, scenes, assets and tests. No game code has been implemented yet. The engine and project scaffold will be created during the technical foundation milestone.
-
-Design documents are in [`../docs/`](../docs/).
+# LAST ORBIT — Godot foundation
+Godot 4.8 stable, Compatibility renderer, GDScript. P02 technical foundation only (not playable). To import: open `game/project.godot` in Godot. Smoke: `godot --headless --path game --editor --import --quit` then `godot --headless --path game --script res://tests/smoke.gd`. Boot: `godot --headless --path game --quit-after 5`.

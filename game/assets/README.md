@@ -1,0 +1,2 @@
+# Asset pipeline
+Original or explicitly licensed assets only. Naming: category_subject_variant_lodN.ext; source register in docs/technical/ASSETS.csv. Prefer GLB, PNG/WebP, WAV/OGG. Record creator, license, URL, version, dimensions/polycount and intended use before importing. LOD0/1/2 and texture budget measured on target hardware; use shared materials. No proprietary media copied into this project.
